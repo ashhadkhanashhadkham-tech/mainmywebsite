@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iqra Informative Secondary School - Digital Showcase</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #e3f2fd 0%, #f1f8e9 100%);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 5rem 2rem;
+            background: linear-gradient(135deg, #007bff, #28a745);
+            color: #fff;
+            border-radius: 20px;
+            margin-bottom: 3rem;
+            position: relative;
+            overflow: hidden;
+            animation: slideInFromTop 1s ease-out;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1.5s ease;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            animation: fadeInUp 2s ease;
+        }
+
+        .section {
+            margin-bottom: 4rem;
+            padding: 3rem;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+            animation: fadeIn 1s ease;
+            transition: transform 0.3s ease;
+        }
+
+        .section:hover {
+            transform: translateY(-5px);
+        }
+
+        .section h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #007bff;
+            font-size: 2.5rem;
+            position: relative;
+        }
+
+        .section h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(45deg, #007bff, #28a745);
+            border-radius: 2px;
+        }
+
+        .intro p {
+            font-size: 1.2rem;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .vision-mission {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0,123,255,0.1);
+        }
+
+        .card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+
+        .card h3 {
+            color: #007bff;
+            margin-bottom: 1rem;
+        }
+
+        .ai-learning .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature {
+            background: linear-gradient(135deg, #007bff, #28a745);
+            color: #fff;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .feature:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 35px rgba(0,123,255,0.3);
+        }
+
+        .feature i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: bounce 2s infinite;
+        }
+
+        .facilities {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .facility {
+            background: #fff;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .facility:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+
+        .facility i {
+            font-size: 3rem;
+            color: #28a745;
+            margin-bottom: 1rem;
+        }
+
+        .achievements {
+            text-align: center;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            margin: 1rem;
+        }
+
+        .stat h3 {
+            font-size: 3rem;
+            color: #007bff;
+            animation: countUp 2s ease;
+        }
+
+        .why-choose {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .reason {
+            background: linear-gradient(135deg, #28a745, #007bff);
+            color: #fff;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .reason:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 35px rgba(40,167,69,0.3);
+        }
+
+        .reason i {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .admissions {
+            background: linear-gradient(135deg, #dc3545, #ffc107);
+            color: #fff;
+            text-align: center;
+            padding: 4rem 2rem;
+            border-radius: 20px;
+            animation: pulse 3s infinite;
+        }
+
+        .admissions h2 {
+            margin-bottom: 1rem;
+        }
+
+        .admissions p {
+            font-size: 1.2rem;
+        }
+
+        @keyframes slideInFromTop {
+            from { transform: translateY(-100px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        @keyframes countUp {
+            from { opacity: 0; transform: scale(0.5); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(220,53,69,0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(220,53,69,0); }
+            100% { box-shadow: 0 0 0 0 rgba(220,53,69,0); }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .hero p {
+                font-size: 1.2rem;
+            }
+            .section h2 {
+                font-size: 2rem;
+            }
+            .stats {
+                flex-direction: column;
+            }
+            .vision-mission, .features, .facilities, .why-choose {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <section class="hero">
+            <h1>Iqra Informative Secondary School</h1>
+            <p>Shaping Tomorrow's Leaders Through Innovation and Excellence</p>
+        </section>
+
+        <section class="section intro">
+            <h2>Welcome to Iqra</h2>
+            <p>At Iqra Informative Secondary School, we blend traditional values with cutting-edge technology to create a learning environment that inspires curiosity, fosters creativity, and prepares students for a dynamic future. Our AI-powered approach ensures personalized education that adapts to every learner's needs.</p>
+        </section>
+
+        <section class="section vision-mission">
+            <h2>Vision & Mission</h2>
+            <div class="card">
+                <h3>Our Vision</h3>
+                <p>To be a global leader in AI-integrated education, empowering students to innovate, think critically, and contribute positively to society in the 21st century and beyond.</p>
+            </div>
+            <div class="card">
+                <h3>Our Mission</h3>
+                <p>To provide a transformative learning experience through smart technologies, expert mentorship, and holistic development, ensuring every student achieves their full potential.</p>
+            </div>
+        </section>
+
+        <section class="section ai-learning">
+            <h2>Smart Learning & AI-Inspired Education</h2>
+            <div class="features">
+                <div class="feature">
+                    <i class="fas fa-brain"></i>
+                    <h3>Adaptive AI Tutors</h3>
+                    <p>Personalized learning paths that evolve with each student's progress, providing instant feedback and customized challenges.</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-vr-cardboard"></i>
+                    <h3>Virtual Reality Labs</h3>
+                    <p>Immerse in historical events, explore microscopic worlds, and conduct virtual experiments for deeper understanding.</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-robot"></i>
+                    <h3>AI-Powered Analytics</h3>
+                    <p>Data-driven insights help teachers tailor instruction, predict learning outcomes, and maximize student success.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section facilities">
+            <h2>State-of-the-Art Facilities</h2>
+            <div class="facilities">
+                <div class="facility">
+                    <i class="fas fa-flask"></i>
+                    <h3>Advanced Science Labs</h3>
+                    <p>Cutting-edge equipment for hands-on experiments in physics, chemistry, and biology.</p>
+                </div>
+                <div class="facility">
+                    <i class="fas fa-book"></i>
+                    <h3>Digital Library</h3>
+                    <p>Access to millions of e-books, journals, and AI-curated resources at your fingertips.</p>
+                </div>
+                <div class="facility">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                    <h3>Smart Classrooms</h3>
+                    <p>Interactive whiteboards, holographic displays, and seamless tech integration.</p>
+                </div>
+                <div class="facility">
+                    <i class="fas fa-futbol"></i>
+                    <h3>Sports Complex</h3>
+                    <p>Modern gymnasium, swimming pool, and outdoor fields for physical excellence.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section achievements">
+            <h2>Achievements & Student Success</h2>
+            <div class="stats">
+                <div class="stat">
+                    <h3>98%</h3>
+                    <p>Pass Rate</p>
+                </div>
+                <div class="stat">
+                    <h3>600+</h3>
+                    <p>Students in Top Universities</p>
+                </div>
+                <div class="stat">
+                    <h3>75+</h3>
+                    <p>Awards & Recognitions</p>
+                </div>
+            </div>
+            <p>Our students excel in academics, arts, sports, and innovation, with AI-driven personalized coaching leading to unparalleled success stories.</p>
+        </section>
+
+        <section class="section why-choose">
+            <h2>Why Choose Iqra?</h2>
+            <div class="reason">
+                <i class="fas fa-lightbulb"></i>
+                <h3>Innovative Curriculum</h3>
+                <p>Future-ready education blending STEM, arts, and life skills with AI technology.</p>
+            </div>
+            <div class="reason">
+                <i class="fas fa-users"></i>
+                <h3>Expert Faculty</h3>
+                <p>Passionate educators with cutting-edge expertise in technology and pedagogy.</p>
+            </div>
+            <div class="reason">
+                <i class="fas fa-globe"></i>
+                <h3>Global Perspective</h3>
+                <p>International partnerships, exchange programs, and multicultural learning environment.</p>
+            </div>
+            <div class="reason">
+                <i class="fas fa-heart"></i>
+                <h3>Holistic Development</h3>
+                <p>Focus on mental health, leadership, and character building alongside academic excellence.</p>
+            </div>
+        </section>
+
+        <section class="admissions">
+            <h2>Admissions Open</h2>
+            <p>Join the Iqra family and embark on a journey of discovery, innovation, and limitless possibilities. Applications for the upcoming academic year are now open!</p>
+        </section>
+    </div>
+
+    <script>
+        // Simple animation triggers on scroll
+        const sections = document.querySelectorAll('.section');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationDelay = '0s';
+                }
+            });
+        });
+
+        sections.forEach(section => {
+            observer.observe(section);
+        });
+
+        // Counter animation for stats
+        const stats = document.querySelectorAll('.stat h3');
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const target = parseInt(entry.target.textContent);
+                    let count = 0;
+                    const increment = target / 100;
+                    const timer = setInterval(() => {
+                        count += increment;
+                        if (count >= target) {
+                            entry.target.textContent = target + (target === 98 ? '%' : '+');
+                            clearInterval(timer);
+                        } else {
+                            entry.target.textContent = Math.floor(count) + (target === 98 ? '%' : '+');
+                        }
+                    }, 20);
+                    counterObserver.unobserve(entry.target);
+                }
+            });
+        });
+
+        stats.forEach(stat => {
+            counterObserver.observe(stat);
+        });
+    </script>
+</body>
+</html>
